@@ -1,0 +1,1 @@
+# Paquete de pruebas automatizadas para Monitor de Precios RECOPE

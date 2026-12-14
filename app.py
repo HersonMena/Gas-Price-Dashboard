@@ -216,7 +216,12 @@ def procesar_hoja_excel(df_raw: pd.DataFrame) -> list[dict]:
     mapa_columnas: dict[str, dict[str, int]] = {}
     for col_idx in range(1, df_raw.shape[1]):
         prod_raw = str(fila_productos.iloc[col_idx]).strip()
-        if not prod_raw or "pesquer" in prod_raw.lower() or prod_raw.lower() == "nan":
+        if (
+            not prod_raw
+            or "pesquer" in prod_raw.lower()
+            or "pescador" in prod_raw.lower()
+            or prod_raw.lower() == "nan"
+        ):
             continue
 
         prod_norm = normalizar_nombre_producto(prod_raw)

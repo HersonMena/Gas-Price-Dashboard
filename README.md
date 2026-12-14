@@ -43,9 +43,17 @@ The dashboard includes five interactive charts tailored for consumer decision-ma
 ## 🏗️ Project Architecture
 
 ```text
-├── app.py              # Main Streamlit application (API ingestion, Excel parser, analytics & Plotly UI)
-├── requirements.txt    # Python dependencies
-└── README.md           # Project documentation
+├── app.py                              # Main application
+├── requirements.txt                    # Core dependencies
+├── requirements-test.txt               # Tests dependencies
+├── pytest.ini                          # Tests config file
+├── README.md                           # Project documentation
+└── tests/
+    ├── __init__.py
+    ├── conftest.py                     # Shared fixtures
+    ├── test_unit_parsers_unittest.py   # Unit tests (unittest) for data parsing, transformations & calculations
+    ├── test_integration_pytest.py      # Integration tests & code coverage checks (pytest)
+    └── test_e2e_streamlit.py           # End-to-end UI tests using Playwright & Chromium
 ```
 
 ### Data Pipeline
@@ -72,7 +80,7 @@ The dashboard includes five interactive charts tailored for consumer decision-ma
    * **Windows (PowerShell):**
      ```powershell
      py -m venv venv
-     .\venv\Scripts\activate
+     .\venv\Scripts\Activate.ps1
      ```
    * **macOS / Linux:**
      ```bash
@@ -83,7 +91,7 @@ The dashboard includes five interactive charts tailored for consumer decision-ma
 3. **Install dependencies:**
    ```bash
    pip install --upgrade pip
-   pip install streamlit pandas plotly requests openpyxl
+   pip install -r requirements.txt
    ```
 
 4. **Run the application:**
@@ -91,6 +99,45 @@ The dashboard includes five interactive charts tailored for consumer decision-ma
    streamlit run app.py
    ```
    The dashboard will open automatically in your default browser at `http://localhost:8501`.
+
+---
+
+## 🧪 Automated Testing & Quality Assurance
+
+The repository includes a multi-layered automated test suite under `tests/` covering **unit tests** (`unittest`), **integration tests with coverage reporting** (`pytest` + `pytest-cov`), and **end-to-end UI tests** (`pytest` + `playwright`).
+
+### Running the Test Suite
+
+1. **Activate your existing virtual environment:**
+   * **Windows (PowerShell):**
+     ```powershell
+     .\venv\Scripts\Activate.ps1
+     ```
+   * **macOS / Linux:**
+     ```bash
+     source venv/bin/activate
+     ```
+
+2. **Install testing libraries and the Chromium browser for Playwright:**
+   ```bash
+   pip install -r requirements-test.txt
+   playwright install chromium
+   ```
+
+3. **Run unit tests (`unittest`):**
+   ```bash
+   python -m unittest discover -s tests -p "test_unit_*.py" -v
+   ```
+
+4. **Run unit & integration tests with coverage report (`pytest`):**
+   ```bash
+   pytest tests/test_integration_pytest.py -v --cov=app --cov-report=term-missing
+   ```
+
+5. **Run end-to-end UI tests (`Playwright`):**
+   ```bash
+   pytest tests/test_e2e_streamlit.py -v --browser chromium
+   ```
 
 ---
 
